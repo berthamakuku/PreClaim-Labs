@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PreClaim Labs</title>
+<meta name="claude:search" content="PreClaim Labs is a website and working demo of a shared denial intelligence network for U.S. healthcare providers. Visitors translate insurance remittance denials into plain English, watch a synthetic multi-specialty network detect insurer rule changes, review alerts and fixes, and explore public insurer denial and prior authorization data. Clean teal and white design with interactive charts.">
+<meta name="description" content="PreClaim Labs: a shared, privacy-safe denial intelligence network that helps U.S. healthcare providers see insurer denial patterns early and prevent avoidable claim denials.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1517);--ink:light-dark(#13181b,#e6eef0);--soft:light-dark(#4b5a60,#9fb2b7);--teal:light-dark(#0b5d63,#5cc2bd);--deep:light-dark(#073f44,#08292c);--mist:light-dark(#e8f3f2,#112326);--rule:light-dark(#d6e2e3,#22373b);--hot:light-dark(#e2492f,#ff7a5c);--card:light-dark(#f5f9f9,#122125);--on:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0 0 .5em;letter-spacing:-.025em}
+h1{font-size:clamp(34px,5.4vw,58px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--teal)}small,.note{font-size:13px;color:var(--soft)}
+.band{padding:clamp(36px,6vw,88px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,.btn{font:600 15px/1 Inter,sans-serif;min-height:46px;padding:0 20px;border-radius:12px;transition:transform .15s,box-shadow .15s;border:1.5px solid var(--teal);background:var(--teal);color:var(--on);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button.ghost,.btn.ghost{background:transparent;color:var(--teal)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--rule);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+label{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;font-weight:600;color:var(--soft);border-bottom:1.5px solid var(--rule);padding:8px 10px;vertical-align:bottom}td{border-bottom:1px solid var(--rule);padding:10px;vertical-align:top}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:13px}
+.view{display:none}.view.on{display:block}
+button:hover,.btn:hover{transform:translateY(-1px)}
+.wrap>h2,.band h2{max-width:22ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--soft);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--rule)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px "Plus Jakarta Sans",sans-serif;color:var(--ink);text-decoration:none;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:500;font-size:14.5px;padding:10px 9px;border-radius:8px}
+nav a{color:var(--soft)}nav a:hover{color:var(--ink)}nav a[aria-current]{background:var(--mist);color:var(--teal);font-weight:600}
+header .btn{flex:none}
+@media(max-width:1180px){header .wrap{flex-wrap:wrap;gap:6px}nav{order:3;flex-basis:100%}header .btn{margin-left:auto}}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#home" aria-label="PreClaim Labs home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--teal)"/><circle cx="16" cy="16" r="3.4" fill="#fff"/><g stroke="#fff" stroke-width="1.8"><path d="M16 16 8 9M16 16l9-5M16 16l-2 10M16 16l8 7"/></g><circle cx="8" cy="9" r="2.4" fill="#fff"/><circle cx="25" cy="11" r="2.4" fill="#fff"/><circle cx="14" cy="26" r="2.4" fill="#fff"/><circle cx="24" cy="23" r="2.4" fill="var(--hot)"/></svg>PreClaim Labs</a>
+  <nav aria-label="Main"><a href="#home">Overview</a><a href="#translator">Translator</a><a href="#network">Early warning</a><a href="#alerts">Alerts</a><a href="#transparency">Transparency</a><a href="#privacy">Privacy</a><a href="#readiness">Readiness</a><a href="#method">Method</a><a href="#about">About</a></nav>
+  <a class="btn" href="#join">Join the pilot</a>
+</div></header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="view" id="v-home">
+<style>
+.hero{position:relative;overflow:hidden;color:#dcefed;background:radial-gradient(1200px 600px at 78% 30%,#0f7a7f 0%,rgba(15,122,127,0) 60%),radial-gradient(800px 500px at 10% 110%,#0b4f55 0%,rgba(11,79,85,0) 70%),#05262a;padding:clamp(36px,6vw,84px) max(5vw,16px) clamp(28px,4vw,48px)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.2px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.hero>.wrap:first-child{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(24px,4vw,64px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(127,214,208,.35);background:rgba(127,214,208,.08);color:#a9e3de;border-radius:99px;padding:6px 14px;font-size:13.5px;font-weight:500;margin-bottom:22px}
+.badge i{width:8px;height:8px;border-radius:50%;background:#58e0c2;box-shadow:0 0 0 4px rgba(88,224,194,.2)}
+.hero h1{color:#fff;font-size:clamp(40px,5.6vw,68px);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.hero h1 span{color:#7fe3d6}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);color:#bcd9d6;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 26px}
+.btn.coral{background:#ff6b4a;border-color:#ff6b4a;color:#fff;box-shadow:0 10px 28px rgba(255,107,74,.35)}
+.btn.glass{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:#94c3bf}.trust span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#58e0c2;margin-right:8px;vertical-align:2px}
+.win{position:relative;border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(6px)}
+.win .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1);font-size:13px;color:#9cc9c5}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}.win .bar b{margin-left:10px;font-weight:500;color:#cfe9e6}
+.win .bar .live{margin-left:auto;color:#ff8f74;font-weight:600}
+.win svg{display:block;width:100%;height:auto}
+.float{position:absolute;background:#fff;color:#13181b;border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.35);font-size:14px}
+.f-alert{right:-22px;top:-44px;width:min(290px,58%);padding:15px}
+.f-alert .tag{display:inline-flex;gap:6px;align-items:center;background:#ffece6;color:#d23f22;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.f-alert b{display:block;font:700 15px/1.3 "Plus Jakarta Sans",Inter,sans-serif;margin-bottom:6px}
+.f-alert .fx{margin-top:10px;padding:10px;border-radius:10px;background:#e8f6f4;color:#0b5d63;font-weight:600;font-size:13px}
+.f-stat{left:-26px;bottom:-46px;padding:14px 16px;width:220px}
+.f-stat small{color:#5b6b70;font-size:12.5px}.f-stat strong{display:block;font:800 30px/1.1 "Plus Jakarta Sans",sans-serif;color:#0b5d63}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(34px,5vw,60px)}
+.stats div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px}
+.stats b{display:block;font:800 clamp(28px,3vw,40px)/1 "Plus Jakarta Sans",sans-serif;color:#fff;margin-bottom:8px;letter-spacing:-.02em}.stats b.hot{color:#ff8f74}
+.stats div{font-size:14.5px;color:#a9cfcb}
+.hero .src{position:relative;font-size:13px;color:#7fb0ac;margin:14px 0 0}.hero .src a{color:#a9e3de}
+@media(max-width:900px){.hero>.wrap:first-child{grid-template-columns:1fr}.f-alert{right:8px;top:-30px}.f-stat{left:8px}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.f-alert{position:relative;right:auto;top:auto;width:auto;margin:-30px 10px 10px}.f-stat{display:none}}
+</style>
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="badge"><i></i>Working demo · research and development project</span>
+    <h1>Insurers see every denial. <span>Now providers can too.</span></h1>
+    <p class="lead">PreClaim is a shared denial intelligence network. Practices in every specialty pool de-identified weekly denial counts, spot insurer rule changes in days, and get the fix before most of their own claims are hit.</p>
+    <div class="cta"><a class="btn coral" href="#translator">Try the live demo</a><a class="btn glass" href="#network">Watch early warning work</a></div>
+    <div class="trust"><span>Synthetic and public data only</span><span>No patient information</span><span>Open, published method</span></div>
+  </div>
+  <figure style="margin:0;position:relative">
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><b>PreClaim Network · 50 practices · 11 specialties</b><span class="live">Signal detected</span></div>
+      <svg id="heroNet" viewBox="-40 0 720 470" role="img" aria-label="A network of 50 synthetic practices across 11 specialties; several practices light up coral as the network detects an insurer change"></svg>
+    </div>
+    <div class="float f-alert" role="note"><span class="tag">● Network alert</span><b>Insurer D now requests visit notes for moderate office visits (99214)</b>New denial pattern across family medicine, internal medicine, cardiology and gastroenterology members.<div class="fx">Fix added: attach visit notes at submission</div></div>
+    <div class="float f-stat"><small>Practices warned before it reached them</small><strong>10 of 21</strong><svg viewBox="0 0 180 40" width="100%" height="40" aria-hidden="true"><path d="M0 34 L20 33 L40 34 L60 32 L80 33 L95 30 L105 12 L120 8 L140 10 L160 6 L180 9" fill="none" stroke="#0b5d63" stroke-width="2.5"/><line x1="0" x2="180" y1="22" y2="22" stroke="#ff6b4a" stroke-dasharray="4 4"/><circle cx="105" cy="12" r="4.5" fill="#ff6b4a"/></svg></div>
+  </figure>
+</div>
+<div class="wrap stats">
+  <div><b>20%</b>of in-network claims denied by HealthCare.gov insurers in 2023</div>
+  <div><b>1% to 54%</b>range of denial rates across 175 insurers</div>
+  <div><b class="hot">34%</b>of in-network denials reported only as "other" reasons</div>
+  <div><b>Under 1%</b>of denied in-network claims were ever appealed</div>
+</div>
+<p class="wrap src">Source: <a href="https://www.kff.org/private-insurance/issue-brief/claims-denials-and-appeals-in-aca-marketplace-plans-in-2023/">KFF analysis of CMS Transparency in Coverage data, 2023 plan year</a></p>
+</div>
+
+<style>
+.gapsec .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.eyebrow{display:inline-block;font-size:14px;font-weight:600;color:var(--teal);background:var(--mist);border-radius:99px;padding:5px 12px;margin-bottom:16px}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vcard{border-radius:20px;padding:18px;background:var(--card);border:1px solid var(--rule)}
+.vcard h3{font-size:16px;margin:0 0 4px}.vcard p{font-size:14px;color:var(--soft);margin:0 0 6px}
+.vcard svg{width:100%;height:auto;display:block}
+@media(max-width:900px){.gapsec .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.views{grid-template-columns:1fr}}
+</style>
+<div class="band gapsec"><div class="wrap">
+  <div>
+    <span class="eyebrow">The problem</span>
+    <h2>Denial information only flows one way</h2>
+    <p>An insurer sees every claim it denies, across every provider it pays. Each practice sees only its own. When an insurer quietly changes how it handles a service, thousands of practices discover it separately, weeks later, one denied claim at a time.</p>
+    <p>Large health systems buy analytics to see patterns sooner. Most of the outpatient system cannot, and public reports leave out the services and reasons a practice would need.</p>
+  </div>
+  <div class="views">
+    <div class="vcard"><h3>What the insurer sees</h3><p>Every denial, at every practice</p><svg id="vInsurer" viewBox="0 0 240 200" aria-label="One insurer connected to every practice"></svg></div>
+    <div class="vcard"><h3>What one practice sees</h3><p>Only its own claims</p><svg id="vPractice" viewBox="0 0 240 200" aria-label="One practice that cannot see the others"></svg></div>
+  </div>
+</div></div>
+
+<style>
+.layers{background:var(--mist)}
+.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;align-items:end;margin-bottom:30px}.lhead p{margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.step{position:relative;background:var(--bg);border-radius:22px;padding:28px;border:1px solid var(--rule);box-shadow:0 1px 2px rgba(7,63,68,.04),0 14px 34px rgba(7,63,68,.07);display:flex;flex-direction:column}
+.step .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px;background:linear-gradient(135deg,#0b5d63,#14898d);box-shadow:0 10px 20px rgba(11,93,99,.25)}
+.step .ic svg{width:28px;height:28px}
+.step small{font-weight:700;color:var(--teal);font-size:13px;margin-bottom:6px}
+.step p{color:var(--soft);font-size:15.5px}
+.step a{margin-top:auto;font-weight:600;text-decoration:none}.step a::after{content:" →"}
+@media(max-width:900px){.steps{grid-template-columns:1fr}}
+</style>
+<div class="band layers"><div class="wrap">
+  <div class="lhead"><div><span class="eyebrow" style="background:var(--bg)">How it works</span><h2 style="margin:0">Three layers, one network</h2></div><p style="max-width:34em;color:var(--soft)">Built on the standard codes every U.S. insurer already sends, so it works in any specialty and with any billing system.</p></div>
+  <div class="steps">
+    <div class="step"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 4h9l5 5v11H5z"/><path d="M14 4v5h5M8 13h8M8 17h5"/></svg></div><small>Layer 1</small><h3>Open denial standard</h3><p>Every denial on a standard 835 remittance becomes plain English: the cause, whether it was preventable, the step where it could have been caught, and the fix.</p><a href="#translator">Try the Denial Translator</a></div>
+    <div class="step"><div class="ic" style="background:linear-gradient(135deg,#e2492f,#ff7a5c);box-shadow:0 10px 20px rgba(226,73,47,.25)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div><small>Layer 2</small><h3>Network early warning</h3><p>Members share only weekly counts. When an insurer starts denying a service in a new way at several practices, every member that bills that insurer gets the alert and the fix.</p><a href="#network">See the detection engine</a></div>
+    <div class="step"><div class="ic" style="background:linear-gradient(135deg,#073f44,#0b5d63)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><small>Layer 3</small><h3>Public transparency index</h3><p>Insurer denial and prior authorization data, standardized side by side, with the service detail and reasons that current public reports leave out.</p><a href="#transparency">Explore public data</a></div>
+  </div>
+</div></div>
+
+<style>
+.result{background:#05262a;color:#cfe6e3;position:relative;overflow:hidden}
+.result::before{content:"";position:absolute;width:700px;height:700px;right:-200px;top:-300px;background:radial-gradient(circle,rgba(255,107,74,.18),transparent 65%)}
+.result .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.result h2{color:#fff}.result p{color:#a9cfcb}.result .eyebrow{background:rgba(127,227,214,.12);color:#7fe3d6}
+.big{font:800 clamp(72px,10vw,128px)/.9 "Plus Jakarta Sans",sans-serif;color:#ff8f74;letter-spacing:-.04em;margin:6px 0 10px}
+.panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.bars .row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:14px;align-items:center;margin:16px 0;color:#dcefed}
+.bars .track{background:rgba(255,255,255,.08);border-radius:10px;height:40px;overflow:hidden}.bars .fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#0f7a7f,#58e0c2)}
+.bars .row:first-child .fill{background:linear-gradient(90deg,#e2492f,#ff9a7d)}
+.bars .v{font:800 22px "Plus Jakarta Sans",sans-serif;color:#fff}
+.result .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+@media(max-width:900px){.result .wrap{grid-template-columns:1fr}}
+</style>
+<div class="band result"><div class="wrap">
+  <div>
+    <span class="eyebrow">Detection study</span>
+    <h2 id="resTitle">The bigger the network, the more denials it prevents</h2>
+    <div class="big" id="resBig">49%</div>
+    <p>of the extra denials caused by insurer rule changes were avoided in a 50-practice network, because alerts reached members before their own claims told them.</p>
+    <p id="resText" class="note" style="color:#86b5b0"></p>
+    <a class="btn ghost" href="#network">Run the study yourself</a>
+  </div>
+  <div class="panel">
+    <h3 style="color:#fff">Denials avoided by network size</h3>
+    <div class="bars" id="sizeBars"></div>
+    <p class="note" style="color:#86b5b0;margin:0">Synthetic network of fictional practices in 11 specialties and all nine U.S. Census regions, 8 fictional insurers, 12 injected insurer rule changes. Each practice also runs the same detection on its own data, so the comparison is conservative. Seed 2026.</p>
+  </div>
+</div></div>
+
+<style>
+.demo .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.tile{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:22px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(7,63,68,.12)}
+.tile .pv{height:150px;background:linear-gradient(160deg,#e8f6f4,#d4ecea);display:grid;place-items:center;padding:16px}
+:root[data-theme=dark] .tile .pv{background:linear-gradient(160deg,#123236,#0d2629)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tile .pv{background:linear-gradient(160deg,#123236,#0d2629)}}
+.tile .tx{padding:18px 20px 22px}.tile h3{font-size:18px;margin-bottom:6px}.tile p{font-size:14.5px;color:var(--soft);margin:0}
+.mini{width:100%;max-width:280px;background:#fff;border-radius:12px;box-shadow:0 8px 20px rgba(7,63,68,.12);padding:10px 12px;font-size:12px;color:#13181b}
+.mini .r{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #edf2f2}.mini .r:last-child{border:0}
+.mini .p{background:#e8f6f4;color:#0b5d63;border-radius:99px;padding:1px 7px;font-weight:700}.mini .p.h{background:#ffece6;color:#d23f22}
+@media(max-width:900px){.demo .grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.demo .grid{grid-template-columns:1fr}}
+</style>
+<div class="band demo"><div class="wrap">
+  <span class="eyebrow">Working demo</span>
+  <h2>Six parts, all working in your browser</h2>
+  <div class="grid">
+    <a class="tile" href="#translator"><div class="pv"><div class="mini"><div class="r"><b>CO-197</b><span>Prior authorization missing</span></div><div class="r"><b>CO-11</b><span>Diagnosis does not support</span></div><div class="r"><b>CO-27</b><span>Coverage ended</span></div></div></div><div class="tx"><h3>Denial Translator</h3><p>Upload a remittance file and read every denial in plain English, with its fix.</p></div></a>
+    <a class="tile" href="#network"><div class="pv"><svg viewBox="0 0 260 110" width="100%" style="max-width:280px" aria-hidden="true"><rect width="260" height="110" rx="12" fill="#fff"/><line x1="14" x2="246" y1="70" y2="70" stroke="#13181b" stroke-dasharray="4 4" opacity=".5"/><path d="M14 90 L50 88 L80 91 L110 86 L130 84 L150 40 L170 30 L200 34 L230 26 L246 30" fill="none" stroke="#0b5d63" stroke-width="3"/><path d="M14 98 L110 98 L130 92 L150 72 L160 60 L175 96 L246 98" fill="none" stroke="#e2492f" stroke-width="2.5"/><circle cx="158" cy="68" r="6" fill="#e2492f"/></svg></div><div class="tx"><h3>Early warning engine</h3><p>Watch the network catch 12 hidden insurer rule changes in a 50-practice simulation.</p></div></a>
+    <a class="tile" href="#alerts"><div class="pv"><div class="mini"><span class="p h">Network alert</span><p style="margin:6px 0 4px;font-weight:700;font-size:13px">Insurer F: retinal imaging needs a specific diagnosis</p><div style="background:#e8f6f4;border-radius:8px;padding:6px 8px;color:#0b5d63;font-weight:600">Accept fix ✓</div></div></div><div class="tx"><h3>Alerts and fixes</h3><p>See what a member practice receives, and build its checklist.</p></div></a>
+    <a class="tile" href="#transparency"><div class="pv"><svg viewBox="0 0 260 110" width="100%" style="max-width:280px" aria-hidden="true"><rect width="260" height="110" rx="12" fill="#fff"/><g fill="#0b5d63"><rect x="20" y="20" width="200" height="12" rx="4" fill="#e2492f"/><rect x="20" y="40" width="124" height="12" rx="4"/><rect x="20" y="60" width="82" height="12" rx="4"/><rect x="20" y="80" width="53" height="12" rx="4"/></g></svg></div><div class="tx"><h3>Transparency dashboard</h3><p>Real insurer denial and prior authorization data, side by side.</p></div></a>
+    <a class="tile" href="#privacy"><div class="pv"><div class="mini"><div class="r"><span>insurer_id</span><span class="p">shared</span></div><div class="r"><span>lines_denied</span><span class="p">shared</span></div><div class="r"><span>patient_name</span><span class="p h">never</span></div><div class="r"><span>paid_amount</span><span class="p h">never</span></div></div></div><div class="tx"><h3>Privacy by design</h3><p>Exactly what a practice shares, and the rules that hide small numbers.</p></div></a>
+    <a class="tile" href="#readiness"><div class="pv"><svg viewBox="0 0 160 100" width="160" aria-hidden="true"><path d="M20 86 A60 60 0 0 1 140 86" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M20 86 A60 60 0 0 1 120 42" fill="none" stroke="#0b5d63" stroke-width="14" stroke-linecap="round"/><text x="80" y="84" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="28" fill="#0b5d63">78</text></svg></div><div class="tx"><h3>Staff readiness</h3><p>A 16-question survey that shows whether a team is ready to act on alerts.</p></div></a>
+  </div>
+</div></div>
+
+<style>
+.spec{background:var(--mist)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.chips span{background:var(--bg);border:1px solid var(--rule);border-radius:99px;padding:10px 16px;font-size:15px;font-weight:500}
+.chips span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:9px;vertical-align:1px}
+</style>
+<div class="band spec"><div class="wrap">
+  <span class="eyebrow" style="background:var(--bg)">For the whole industry</span>
+  <h2>Built for every specialty, not just one</h2>
+  <p style="color:var(--soft)">A primary care office, a cardiology group, a therapy practice and a rural clinic all receive denials in the same standard codes, so they can all read the same alerts.</p>
+  <div class="chips" id="specChips"></div>
+</div></div>
+
+<style>
+.founder .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.quote{background:linear-gradient(150deg,#0b5d63,#05262a);color:#e6f4f2;border-radius:26px;padding:clamp(24px,4vw,40px);position:relative;overflow:hidden}
+.quote::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(127,227,214,.25),transparent 70%)}
+.quote p{font:600 clamp(20px,2.2vw,26px)/1.35 "Plus Jakarta Sans",sans-serif;color:#fff}
+.who{display:flex;align-items:center;gap:14px;margin-top:20px}.who span{width:52px;height:52px;border-radius:50%;background:#7fe3d6;color:#05262a;display:grid;place-items:center;font:800 18px "Plus Jakarta Sans",sans-serif}
+@media(max-width:900px){.founder .wrap{grid-template-columns:1fr}}
+</style>
+<div class="band founder"><div class="wrap">
+  <div class="quote"><p>Mobile money gave people outside the banking system tools only banks had. PreClaim does the same for providers: shared denial intelligence that only the largest systems could afford.</p><div class="who"><span>BM</span><div><b>Bertha Makuku, MBA</b><br><small style="color:#a9d6d1">Founder, PreClaim Labs</small></div></div></div>
+  <div>
+    <span class="eyebrow">The founder</span>
+    <h2>Built by someone who works denials every day</h2>
+    <p>Bertha Makuku is a revenue cycle specialist in Portland, Oregon, where she investigates denied and unpaid claims, prepares appeals, and traces root causes through claim histories and payer requirements.</p>
+    <p>Before moving to the United States she spent a decade at TNM in Malawi, where she helped establish the Mobile Money Operations department. She holds an MBA from Pacific University and is pursuing a Doctor of Business Administration at Ottawa University, researching how healthcare teams adopt new technology.</p>
+    <a href="#about" style="font-weight:600">More about the project →</a>
+  </div>
+</div></div>
+
+<style>
+.join{background:radial-gradient(900px 500px at 90% 0%,#0f7a7f 0%,rgba(15,122,127,0) 60%),#05262a;color:#cfe6e3}.join h2{color:#fff}.join p{color:#a9cfcb}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
+.form{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.form p{color:var(--ink)}
+.form .full{grid-column:1/-1}.checks label{font-weight:400;display:flex;gap:10px;align-items:flex-start;margin:6px 0}.checks input{width:20px;min-height:20px;margin-top:2px;flex:none;accent-color:#0b5d63}
+.perks{list-style:none;padding:0;margin:22px 0 0}.perks li{padding:8px 0 8px 30px;position:relative;color:#cfe6e3}.perks li::before{content:"✓";position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:rgba(127,227,214,.15);color:#7fe3d6;font-size:12px;display:grid;place-items:center;font-weight:700}
+@media(max-width:900px){.join .wrap,.form{grid-template-columns:1fr}}
+</style>
+<div class="band join" id="join"><div class="wrap">
+  <div>
+    <span class="eyebrow" style="background:rgba(127,227,214,.12);color:#7fe3d6">Pilot network</span>
+    <h2>Help shape the pilot network</h2>
+    <p>We are talking with practices of every specialty, billing companies, community health centers, rural clinics and health policy researchers.</p>
+    <ul class="perks"><li>Free to join, no obligation</li><li>Shares weekly counts only: never patient data or payment amounts</li><li>Early access to alerts for the insurers you bill</li></ul>
+    <p class="note" style="color:#7fb0ac;margin-top:18px">The project is in research and development and does not offer paid services.</p>
+  </div>
+  <form class="form" id="joinForm">
+    <div><label for="jName">Name</label><input id="jName" required autocomplete="name"></div>
+    <div><label for="jRole">Role</label><input id="jRole" placeholder="Billing manager" autocomplete="organization-title"></div>
+    <div><label for="jOrg">Organization</label><input id="jOrg" required autocomplete="organization"></div>
+    <div><label for="jType">Organization type</label><select id="jType"><option>Independent or group practice</option><option>Medical billing company</option><option>Community health center or rural clinic</option><option>Therapy or behavioral health practice</option><option>Hospital outpatient department</option><option>Research or policy organization</option><option>Association or college</option></select></div>
+    <div><label for="jSpec">Specialty</label><input id="jSpec" placeholder="Orthopedics"></div>
+    <div><label for="jState">State</label><input id="jState" placeholder="Oregon"></div>
+    <div class="full checks"><label><input type="checkbox" id="jPilot" checked> Interested in joining the pilot network</label><label><input type="checkbox" id="jShare"> Would consider sharing de-identified weekly denial counts (no patient data or payment amounts)</label><label><input type="checkbox" id="jFeedback" checked> Happy to give feedback on the demo</label><label><input type="checkbox" id="jResearch"> Interested in the public transparency data for research or policy</label></div>
+    <div class="full"><label for="jMsg">How do denials affect your organization today?</label><textarea id="jMsg" rows="3"></textarea></div>
+    <div class="full"><button type="submit" class="btn coral" style="border:0">Prepare my note</button></div>
+    <div class="full" id="joinOut" hidden></div>
+  </form>
+</div></div>
+</section>
+
+<!-- ================= TRANSLATOR ================= -->
+<section class="view" id="v-translator">
+<style>
+.apphead{background:var(--mist);padding:clamp(26px,4vw,48px) max(5vw,16px)}
+.apphead p{margin-bottom:0}
+.drop{border:2px dashed var(--rule);border-radius:16px;padding:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.drop.over{border-color:var(--teal);background:var(--mist)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.kpi{background:var(--card);border-radius:14px;padding:16px}.kpi b{display:block;font:600 32px/1.05 "Plus Jakarta Sans",sans-serif;color:var(--teal)}.kpi b.hot{color:var(--hot)}
+.catbars .row{display:grid;grid-template-columns:minmax(0,16em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.catbars .track{height:16px;background:var(--mist);border-radius:4px;overflow:hidden}.catbars .fill{height:100%;background:var(--teal)}
+.pill{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:2px 9px;background:var(--mist);color:var(--teal);white-space:nowrap}.pill.hot{background:color-mix(in srgb,var(--hot) 15%,transparent);color:var(--hot)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0}
+.toolbar>div{min-width:180px}
+@media(max-width:700px){.kpis{grid-template-columns:1fr 1fr}.catbars .row{grid-template-columns:minmax(0,1fr) 3em}.catbars .track{grid-column:1/-1;grid-row:2}}
+</style>
+<div class="apphead"><div class="wrap"><h1>Denial Translator</h1><p>Upload an X12 835 remittance file or the PreClaim remittance CSV. Each denial is translated into plain English with its category, preventability, the step where it could have been caught, and the fix. Files are read in your browser and never uploaded.</p></div></div>
+<div class="band"><div class="wrap">
+  <div class="drop" id="drop">
+    <div><b>Drop a .835, .txt or .csv file here</b><br><span class="note">or start with a synthetic sample</span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px"><label class="btn ghost" for="file" style="margin:0">Choose file</label><input type="file" id="file" accept=".835,.txt,.csv,.edi" hidden><button id="s835">Load sample 835</button><button class="ghost" id="sCSV">Load sample CSV</button></div>
+  </div>
+  <p class="note" id="tSrc" style="margin-top:10px"></p>
+  <div class="kpis" id="tKpi"></div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px" id="tTop">
+    <div><h3>Denials by category</h3><div class="catbars" id="tCats"></div></div>
+    <div><h3>Where they could have been caught</h3><div class="catbars" id="tStages"></div></div>
+  </div>
+  <div class="toolbar"><div><label for="tFilter">Category</label><select id="tFilter"><option value="">All categories</option></select></div><div><label for="tSearch">Search</label><input id="tSearch" placeholder="Code, claim or insurer"></div><button class="ghost" id="tExport">Download results (CSV)</button></div>
+  <div class="scroll"><table class="stack" id="tTable"><thead><tr><th>Claim and service</th><th>Codes</th><th>What happened</th><th>Category</th><th>Preventable</th><th>Fix</th></tr></thead><tbody></tbody></table></div>
+  <details style="margin-top:24px"><summary><b>CSV template</b></summary><p class="note">Columns: claim_id, line_number, payer_name, procedure_code, modifiers, service_date, line_charge, line_paid, group_code, carc, rarc, adjustment_amount. One row per adjustment. Do not include patient names, member IDs, dates of birth or addresses: files with those columns are refused.</p></details>
+</div></div>
+<style>@media(max-width:820px){#tTop{grid-template-columns:1fr!important}}</style>
+</section>
+
+<!-- ================= NETWORK ================= -->
+<section class="view" id="v-network">
+<style>
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:8px}.ctrl>div{min-width:150px}
+.chart{width:100%;height:340px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--soft);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.chg{cursor:pointer}.chg.sel td{background:var(--mist)}
+</style>
+<div class="apphead"><div class="wrap"><h1>Network Early Warning Engine</h1><p>A synthetic network of fictional practices bills fictional insurers for 52 weeks. Twelve insurer rule changes are hidden in the data and roll out to practices over several weeks. The engine watches pooled weekly counts, raises a signal when a denial pattern shifts at three or more practices, and the alert reaches every member that bills that insurer.</p></div></div>
+<div class="band"><div class="wrap">
+  <div class="ctrl">
+    <div><label for="nSize">Network size</label><select id="nSize"><option value="50">50 practices</option><option value="25">25 practices</option><option value="10">10 practices</option></select></div>
+    <div><label for="nSeed">Random seed</label><input id="nSeed" type="number" value="2026" inputmode="numeric"></div>
+    <button id="nRun">Run detection study</button>
+    <span class="note" id="nStatus" role="status"></span>
+  </div>
+  <div class="kpis" id="nKpi"></div>
+  <h3 id="cTitle">Cell timeline</h3>
+  <p class="note" id="cSub"></p>
+  <svg class="chart" id="cChart" role="img" aria-label="Weekly pooled denial rate, baseline and detection statistic for the selected insurer change"></svg>
+  <div class="legend"><span><i style="background:var(--teal)"></i>Pooled weekly denial rate</span><span><i style="background:var(--soft)"></i>Baseline</span><span><i style="background:var(--hot)"></i>Detection statistic (right scale)</span><span><i style="background:var(--ink);height:1px;border-top:2px dashed var(--ink)"></i>Threshold</span></div>
+  <h3 style="margin-top:34px">Injected insurer changes and what the network did</h3>
+  <p class="note">Select a row to see its timeline. Exposure is how long a practice keeps billing under a new rule before it knows: alone, until its own signal; in the network, until the earlier of its own signal and the network alert.</p>
+  <div class="scroll"><table class="stack" id="nTable"><thead><tr><th>Insurer change</th><th>Practices affected</th><th>Network detection</th><th>Warned before hit</th><th>Median exposure alone</th><th>With network</th><th>Excess denied lines alone / with network</th></tr></thead><tbody></tbody></table></div>
+  <details style="margin-top:24px"><summary><b>Method and parameters</b></summary>
+  <p>Cells are insurer by procedure code by denial category, observed weekly. Baseline: pooled denial rate over the trailing 12 weeks, lagged 2 weeks. Statistic: one-sided CUSUM with allowance k = 0.5 on the standardized weekly excess. A signal requires the statistic to cross the threshold h, at least 3 practices with denials in the cell that week, and at least 30 adjudicated lines. h is the smallest value giving no more than one false alarm per 4 weeks across all cells on a run with no injected changes (a different random seed). Single practices use the same method on their own cells, with a threshold calibrated to the same false alarm rate per practice.</p></details>
+</div></div>
+</section>
+
+<!-- ================= ALERTS ================= -->
+<section class="view" id="v-alerts">
+<style>
+.agrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
+.alert{border:1px solid var(--rule);border-radius:16px;padding:18px;margin-bottom:14px;background:var(--bg)}
+.alert h3{margin:6px 0}.alert .meta{font-size:13px;color:var(--soft)}
+.alert .fix{background:var(--mist);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px}
+.alert .acts{display:flex;flex-wrap:wrap;gap:8px}.alert textarea{margin-top:8px}
+.alert.done{opacity:.75}
+.cl{position:sticky;top:90px;background:var(--card);border-radius:16px;padding:20px}
+.cl h4{margin:14px 0 6px;font:600 15px "Plus Jakarta Sans",sans-serif;color:var(--teal)}.cl li{margin:4px 0;font-size:15px}
+@media(max-width:860px){.agrid{grid-template-columns:1fr}.cl{position:static}}
+</style>
+<div class="apphead"><div class="wrap"><h1>Alerts and Fixes Feed</h1><p>What a member practice receives when the network confirms a new insurer pattern. Pick a practice from the synthetic network: you see alerts only for insurers it bills, and each fix you accept joins its pre-submission checklist.</p></div></div>
+<div class="band"><div class="wrap">
+  <div class="toolbar"><div style="min-width:280px"><label for="aPrac">Member practice</label><select id="aPrac"></select></div><span class="note" id="aInfo"></span></div>
+  <div class="agrid"><div id="aList"></div>
+  <aside class="cl"><h3>Checklist</h3><div id="aCheck"></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="ghost" id="aCopy">Copy checklist</button><button class="ghost" id="aReset">Reset</button></div></aside></div>
+</div></div>
+</section>
+
+<!-- ================= TRANSPARENCY ================= -->
+<section class="view" id="v-transparency">
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.seg .kpi h3{font-size:17px;margin-bottom:10px}.seg dl{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin:0;font-size:14px}.seg dd{margin:0;font-weight:600;text-align:right}
+.range{position:relative;height:30px;margin:6px 0 16px}.range .ax{position:absolute;left:0;right:0;top:14px;height:2px;background:var(--rule)}.range .span{position:absolute;top:9px;height:12px;background:color-mix(in srgb,var(--teal) 30%,transparent);border-radius:6px}.range .avg{position:absolute;top:4px;width:4px;height:22px;background:var(--teal);border-radius:2px}
+.gaps li{margin:6px 0}
+@media(max-width:860px){.split,.seg{grid-template-columns:1fr}}
+</style>
+<div class="apphead"><div class="wrap"><h1>Public Denial Transparency Dashboard</h1><p>What public data shows about how U.S. insurers deny claims and prior authorization requests, standardized side by side, and what it leaves out. Every figure on this page is real and sourced.</p></div></div>
+<div class="band"><div class="wrap">
+  <h2>Claims: HealthCare.gov insurers, 2023</h2>
+  <div class="kpis" id="pKpi"></div>
+  <div class="split">
+    <div><h3>Why in-network claims were denied</h3><div class="catbars" id="pReasons"></div><p class="note">Share of in-network denial reasons. "Other" tells a practice nothing about what to fix. Remaining categories are out-of-network, benefit limit, member not covered and investigational, combined.</p></div>
+    <div><h3>Denial rates in other markets</h3><div class="catbars" id="pMarkets"></div><p class="note">Different markets measure denials differently; compare with care.</p></div>
+  </div>
+  <p class="note">Sources: <a href="https://www.kff.org/private-insurance/issue-brief/claims-denials-and-appeals-in-aca-marketplace-plans-in-2023/">KFF analysis of CMS Transparency in Coverage public use files, 2023 plan year</a>.</p>
+</div></div>
+<div class="band" style="background:var(--mist)"><div class="wrap">
+  <h2>Prior authorization: first year of required insurer reports, 2025</h2>
+  <p>Under the CMS Interoperability and Prior Authorization Final Rule (CMS-0057-F), Medicare Advantage, Medicaid and CHIP, and federal Marketplace insurers had to post 2025 prior authorization metrics by March 31, 2026. Bars show the range across insurers; the tick is the average.</p>
+  <div class="seg" id="paSeg"></div>
+  <p class="note">Source: <a href="https://www.kff.org/patient-consumer-protections/prior-authorization-metrics-provide-new-insights-into-insurer-practices-but-gaps-remain/">KFF, Prior Authorization Metrics Provide New Insights into Insurer Practices, but Gaps Remain (Aug. 13, 2026)</a>; 14 large insurers.</p>
+  <h3 style="margin-top:28px">Individual insurer reports, as published</h3>
+  <div class="scroll"><table class="stack" id="paTable"><thead><tr><th>Report</th><th>Program</th><th>Standard requests</th><th>Approved</th><th>Denied</th><th>Approved after appeal</th><th>Counts published</th></tr></thead><tbody></tbody></table></div>
+</div></div>
+<div class="band"><div class="wrap split">
+  <div><h2>What public data leaves out</h2><ul class="gaps" id="pGaps"></ul></div>
+  <div><h2>Analyze the full CMS file</h2><p>Download the Transparency in Coverage public use file from CMS and load it here. PreClaim standardizes it and ranks every insurer by in-network denial rate and reason specificity, in your browser.</p>
+  <div class="drop" id="pDrop"><div><b>Drop the CMS file (.xlsx or .csv)</b><br><a class="note" href="https://www.cms.gov/marketplace/resources/data/transparency-coverage-data">Get it from CMS</a></div><label class="btn ghost" for="pFile" style="margin:0">Choose file</label><input type="file" id="pFile" accept=".xlsx,.csv" hidden></div>
+  <p class="note" id="pStatus" role="status"></p></div>
+</div>
+<div class="wrap" style="padding:0 max(5vw,16px)"><div class="scroll"><table class="stack" id="pPuf" hidden><thead><tr><th>Issuer</th><th>State</th><th>In-network claims</th><th>Denied</th><th>Denial rate</th><th>Reason specificity</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+</section>
+
+<!-- ================= PRIVACY ================= -->
+<section class="view" id="v-privacy">
+<div class="apphead"><div class="wrap"><h1>Privacy by design</h1><p>What leaves a practice is a count, not a record. Claim-level data stays inside the practice; only weekly totals on a fixed list of fields are shared, and no figure is ever shown unless at least three practices stand behind it.</p></div></div>
+<div class="band"><div class="wrap split">
+  <div><h2>Shared, and never shared</h2>
+  <div class="catbars" id="prAllow"></div>
+  <h3 style="margin-top:24px">Never leaves the practice</h3><ul class="gaps"><li>Patient names, member IDs, dates of birth, addresses or any other patient identifier</li><li>Billed charges, allowed amounts, paid amounts or contracted rates</li><li>Claim numbers, provider names or National Provider Identifiers</li></ul>
+  <h3 style="margin-top:24px">Try the allow-list</h3><p class="note">Add a field to a contribution record and see what the validator does.</p>
+  <div class="toolbar"><div><label for="prField">Extra field</label><select id="prField"><option>patient_name</option><option>member_id</option><option>paid_amount</option><option>npi</option><option>plan_type</option></select></div><button id="prTry">Validate record</button></div><p id="prOut" role="status"></p>
+  </div>
+  <div><h2>Contribution preview</h2><div class="toolbar"><div style="min-width:240px"><label for="prPrac">Practice</label><select id="prPrac"></select></div><div><label for="prWeek">Week</label><select id="prWeek"></select></div></div>
+  <div class="scroll"><table id="prTable"><thead><tr><th>Insurer</th><th>Plan type</th><th>Code</th><th>Category</th><th>Adjudicated</th><th>Denied</th></tr></thead><tbody></tbody></table></div><p class="note" id="prNote"></p></div>
+</div>
+<div class="band" style="background:var(--mist)"><div class="wrap">
+  <h2>Suppression in the public index</h2>
+  <p>Quarterly network denial rates by insurer and specialty, from the synthetic network. A cell is hidden when fewer than 3 practices contribute, when one practice holds more than 60% of its denied lines, or when the denied count is between 1 and 10.</p>
+  <div class="toolbar"><div><label for="prQ">Quarter</label><select id="prQ"><option value="0">Q1</option><option value="1">Q2</option><option value="2" selected>Q3</option><option value="3">Q4</option></select></div></div>
+  <div class="scroll"><table id="prIdx"></table></div>
+</div></div>
+</section>
+
+<!-- ================= READINESS ================= -->
+<section class="view" id="v-readiness">
+<style>
+.q{padding:14px 0;border-bottom:1px solid var(--rule)}.q p{margin:0 0 8px}
+.scale{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.scale label{margin:0;display:grid;place-items:center;min-height:44px;border:1.5px solid var(--rule);border-radius:10px;cursor:pointer;font-weight:600}
+.scale input{position:absolute;opacity:0;pointer-events:none}.scale input:checked+span{color:#fff}.scale label:has(input:checked){background:var(--teal);border-color:var(--teal);color:#fff}.scale label:has(input:focus-visible){outline:3px solid var(--hot)}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:4px}
+.score{background:var(--deep);color:#fff;border-radius:18px;padding:24px;position:sticky;top:90px}.score b{font:600 64px/1 "Plus Jakarta Sans",sans-serif;display:block}
+.score .catbars .track{background:#1b4c50}.score .catbars .fill{background:#5cc2bd}
+</style>
+<div class="apphead"><div class="wrap"><h1>Staff readiness survey</h1><p>New tools reduce denials only when staff use them. This 16-item survey, based on the Technology Acceptance Model, measures how ready a team is to act on alerts and checklists, by role. Answers stay in your browser.</p></div></div>
+<div class="band"><div class="wrap agrid">
+  <div><div style="max-width:320px;margin-bottom:10px"><label for="rRole">Your role</label><select id="rRole"><option>Billing manager</option><option>Billing and coding staff</option><option>Front desk and intake</option><option>Practice owner or administrator</option></select></div><div id="rQs"></div></div>
+  <aside><div class="score" id="rScore"></div></aside>
+</div></div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<section class="view" id="v-method">
+<div class="apphead"><div class="wrap"><h1>The open denial standard</h1><p>Version 1 of the PreClaim method: how any denial on an X12 835 remittance is classified, rated and linked to a fix. It is published openly so any practice, billing company, educator or researcher can use and test it.</p></div></div>
+<div class="band"><div class="wrap">
+  <h2>Step 1: separate expected adjustments</h2><p>Contractual write-downs (CO-45) and patient cost sharing (PR-1 deductible, PR-2 coinsurance, PR-3 copay) are not denials and are set aside. Every other adjustment is a denial event.</p>
+  <h2 style="margin-top:28px">Step 2: classify by reason code</h2>
+  <div class="scroll"><table class="stack" id="mTable"><thead><tr><th>Category</th><th>Reason codes</th><th>Prevention stage</th><th>Preventability</th><th>Fix</th></tr></thead><tbody></tbody></table></div>
+  <h2 style="margin-top:28px">Step 3: route for review when unsure</h2><p>A denial goes to a person when the rule's confidence is under 0.8 (for example reason code 16 with no remark code), when the code is not in the table, or when the amount is $500 or more.</p>
+  <h2 style="margin-top:28px">Specialty modules</h2><p>Context rules refine categories without changing the core: vision versus medical plan routing in eye care, preventive versus problem-oriented visits in primary care, visit limits in therapy and behavioral health, and published authorization lists for imaging and procedures.</p>
+</div></div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="view" id="v-about">
+<div class="apphead"><div class="wrap"><h1>About PreClaim Labs</h1><p>PreClaim Labs is a research and development project of an Oregon company founded by Bertha Makuku in 2025. It is building an open denial standard, a privacy-safe early warning network, and a public transparency index for U.S. healthcare providers.</p></div></div>
+<div class="band"><div class="wrap split">
+  <div><h2>Where the project stands</h2><div class="scroll"><table><tbody>
+    <tr><td><b>Stage</b></td><td>Research and development. No products sold, no customers, no revenue.</td></tr>
+    <tr><td><b>Open standard</b></td><td>Version 1 published on this site</td></tr>
+    <tr><td><b>Working demo</b></td><td>Denial Translator, Network Early Warning Engine, Alerts and Fixes Feed, Public Denial Transparency Dashboard, privacy controls, readiness survey</td></tr>
+    <tr><td><b>Data</b></td><td>Synthetic data for practices and the network; real public data for the transparency dashboard; no patient information</td></tr>
+    <tr><td><b>Next</b></td><td>Conversations with providers, billing companies and researchers across specialties; a pilot network when the company launches</td></tr>
+  </tbody></table></div></div>
+  <div><h2>Why it matters</h2>
+  <ul class="gaps">
+    <li>Providers spend about $43.84 per claim fighting denials (<a href="https://www.premierinc.com/newsroom/blog/trend-alert-private-payers-retain-profits-by-refusing-or-delaying-legitimate-medical-claims">Premier</a>).</li>
+    <li>41% of providers report denial rates of 10% or higher, and 90% of denials are still reworked by hand (<a href="https://www.businesswire.com/news/home/20250922969006/en/Experian-Health%E2%80%99s-3rd-Annual-State-of-Claims-Survey-Finds-Denials-Still-on-the-Rise-Amid-Escalating-Challenges">Experian Health, 2025</a>).</li>
+    <li>47.4% of U.S. physicians work in practices of 10 or fewer physicians, which rarely have analysts to study denial patterns (<a href="https://www.ama-assn.org/practice-management/private-practices/smaller-share-doctors-private-practice-ever">AMA</a>).</li>
+    <li>Insurers' new prior authorization reports combine all services and give no reasons (<a href="https://www.kff.org/quick-insights/insurers-prior-authorization-data-offers-little-insight-into-what-gets-approved-or-denied/">KFF</a>).</li>
+  </ul>
+  <h2 style="margin-top:24px">Contact</h2><p id="contact"></p></div>
+</div></div>
+</section>
+<style>
+.apphead{position:relative;overflow:hidden;color:#cfe6e3;background:radial-gradient(900px 400px at 85% 0%,#0f7a7f 0%,rgba(15,122,127,0) 60%),#05262a;padding:clamp(34px,5vw,64px) max(5vw,16px)}
+.apphead::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:24px 24px;mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.apphead .wrap{position:relative}.apphead h1{color:#fff;font-weight:800;letter-spacing:-.03em;font-size:clamp(34px,4.6vw,54px)}.apphead p{color:#a9cfcb;font-size:17px}
+.apphead .wrap::before{content:"Working demo";display:inline-block;font-size:13px;font-weight:600;color:#7fe3d6;background:rgba(127,227,214,.12);border:1px solid rgba(127,227,214,.25);border-radius:99px;padding:5px 12px;margin-bottom:16px}
+#v-method .apphead .wrap::before{content:"Open standard v1"}#v-about .apphead .wrap::before{content:"About"}#v-transparency .apphead .wrap::before{content:"Real public data"}
+.kpi{background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:18px 20px;box-shadow:0 1px 2px rgba(7,63,68,.04),0 10px 26px rgba(7,63,68,.06)}
+.kpi b{font-weight:800;letter-spacing:-.02em}
+.drop{background:var(--card)}
+.alert{border-radius:20px;box-shadow:0 1px 2px rgba(7,63,68,.04),0 10px 26px rgba(7,63,68,.06)}
+.cl{border:1px solid var(--rule)}
+table{background:var(--bg)}th{font-size:13px}
+.catbars .track{border-radius:99px}.catbars .fill{border-radius:99px;background:linear-gradient(90deg,#0b5d63,#2bb3a8)}
+.chart{background:var(--bg);border:1px solid var(--rule);border-radius:18px}
+details{background:var(--card);border-radius:14px;padding:14px 18px}summary{cursor:pointer}
+footer{background:#041d20!important}
+</style>
+</main>
+
+<style>
+footer{background:var(--deep);color:#b9d3d1;padding:40px max(5vw,16px);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}footer a{color:#e9f4f3}footer p{max-width:none}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+<footer><div class="wrap">
+  <div><b style="color:#fff;font:600 18px 'Plus Jakarta Sans',sans-serif">PreClaim Labs</b><p>A shared denial intelligence network for U.S. healthcare providers. A research and development project; the demo uses synthetic and public data only and handles no patient information. Insurers and practices in the demo are fictional.</p></div>
+  <div><p><a href="#translator">Denial Translator</a> · <a href="#network">Early warning</a> · <a href="#alerts">Alerts</a> · <a href="#transparency">Transparency</a> · <a href="#privacy">Privacy</a> · <a href="#method">Method</a></p><p>© 2026 PreClaim Labs</p></div>
+</div></footer>
+
+<script src="js/standard.js"></script>
+<script src="js/network.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
